@@ -1,37 +1,46 @@
-require('dotenv').config();
-// require('express-async-errors');
-
 // Express
-const express = require("express");
-const app = express();
-const { PORT } = require('./config/config');
+import express from 'express';
+import { PORT } from './config/config';
 
-// Mongoose
-const connectDB = require('./db/connect');
+// Env
+import dotenv from 'dotenv';
+dotenv.config();
 
 // Implement middleware
-require('./middleware/express')(app);
+import middlewareExpress from './middleware/express';
 
 // Middleware
-const notFoundMiddleware = require('./middleware/not-found');
-const errorHandlerMiddleware = require('./middleware/error-handler');
+import { notFoundMiddleware } from './middleware/not-found';
+import { errorHandlerMiddleware } from './middleware/error-handler';
 
 // Routers
-app.use('/api/v1/auth', require('./routes/authorization'));
-app.use('/api/v1/users', require('./routes/user'));
-app.use('/api/v1/roles', require('./routes/role'));
-app.use('/api/v1/permissions', require('./routes/permission'));
-app.use('/api/v1/pages', require('./routes/page'));
-app.use('/api/v1/components', require('./routes/component'));
-app.use('/api/v1/content', require('./routes/content'));
-app.use('/api/v1/file', require('./routes/file'));
+import RoutesAuthorization from './routes/authorization';
+import RoutesUser from './routes/user';
+import RoutesRole from './routes/role';
+import RoutesPermission from './routes/permission';
+import RoutesPage from './routes/page';
+import RoutesComponent from './routes/component';
+import RoutesContent from './routes/content';
+import RoutesFile from './routes/file';
+
+const app = express();
+middlewareExpress(app);
+
+app.use('/api/v1/auth', RoutesAuthorization);
+app.use('/api/v1/users', RoutesUser);
+app.use('/api/v1/roles', RoutesRole);
+app.use('/api/v1/permissions', RoutesPermission);
+app.use('/api/v1/pages', RoutesPage);
+app.use('/api/v1/components', RoutesComponent);
+app.use('/api/v1/content', RoutesContent);
+app.use('/api/v1/file', RoutesFile);
 
 // Middleware
 app.use(notFoundMiddleware);
 app.use(errorHandlerMiddleware);
 
 const start = async () => {
-  try {
+  try { 
     app.listen(PORT, () =>
       console.log(`Server is listening on port ${PORT}...`)
     );

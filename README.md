@@ -30,10 +30,11 @@ npm install
 
 Server
 ```
-npm run server
+npm run dev
 ```
 
 Client
 ```
-npm run client
+cd client
+npm run dev
 ```

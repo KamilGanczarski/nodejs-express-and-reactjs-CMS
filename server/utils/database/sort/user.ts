@@ -1,4 +1,4 @@
-export const sortUserOptions = [
+export const sortUserOptions: [string, string][] = [
   ['userId', 'users.id'],
   ['login', 'users.login'],
   ['event', 'users.event'],
@@ -24,8 +24,8 @@ export const sortUserOptions = [
  * @param   {array} params Array of params
  * @returns Part of pgSQL query
  */
-export const setSortQuery = (sortReq, options, query) => {
-  const newSorts = [];
+export const setSortQuery = (sortReq: string[], options: [string, string][], query: any) => {
+  const newSorts: string[] = [];
   sortReq.forEach(sort => {
     // Find and push to correct newSorts sort
     options.forEach(option => {

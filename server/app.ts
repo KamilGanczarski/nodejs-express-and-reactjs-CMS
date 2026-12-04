@@ -23,7 +23,7 @@ import RoutesComponent from './routes/component';
 import RoutesContent from './routes/content';
 import RoutesFile from './routes/file';
 
-const app = express();
+const app: express.Application = express();
 middlewareExpress(app);
 
 app.use('/api/v1/auth', RoutesAuthorization);

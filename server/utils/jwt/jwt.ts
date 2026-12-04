@@ -1,20 +1,38 @@
 import jwt from 'jsonwebtoken';
+import { Response } from 'express';
 import { createTokenUser } from './createTokenUser';
 import { convertPermissionNumberToArray } from '../../controllers/api/permission';
 import { compareDates } from '../date/index';
+import { TokenUser, UserModel } from '../../interfaces/interfaces';
 
-export const createJWT = ({ payload }) => {
-  const token = jwt.sign(payload, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_LIFETIME,
+const getJwtSecret = (): string => {
+  if (!process?.env?.JWT_SECRET) {
+    throw new Error('JWT_SECRET is not defined in environment variables');
+  }
+  return process.env.JWT_SECRET;
+}
+
+const getJwtLifetime = (): number => {
+  const lifetimeMs = Number(process.env.JWT_LIFETIME);
+  if (!Number.isFinite(lifetimeMs) || lifetimeMs <= 0) {
+    throw new Error('JWT_LIFETIME must be a positive number of milliseconds');
+  }
+
+  return lifetimeMs / 1000;
+}
+
+export const createJWT = ({ payload }: { payload: { user: TokenUser } }) => {
+  const token = jwt.sign(payload, getJwtSecret(), {
+    expiresIn: getJwtLifetime(),
   });
+
   return token;
 }
 
-export const isTokenValid = ({ token }) => jwt.verify(token, process.env.JWT_SECRET);
+export const isTokenValid = ({ token }: { token: string }) => <jwt.UserJwtPayload>jwt.verify(token, getJwtSecret());
 
-export const attachCookiesToResponse = ({ res, user }) => {
+export const attachCookiesToResponse = ({ res, user }: { res: Response; user: TokenUser }) => {
   const token = createJWT({ payload: { user } });
-  
   const oneDay = 86400000;
 
   res.cookie('token', token, {
@@ -32,9 +50,8 @@ export const attachCookiesToResponse = ({ res, user }) => {
  * @param {*} user User object get from db
  * @returns String token
  */
-export const createToken = async (res, user) => {
-  let tokenUser: any = createTokenUser(user);
-
+export const createToken = async (res: Response, user: UserModel) => {
+  let tokenUser = createTokenUser(user);
   tokenUser.permissions = await convertPermissionNumberToArray(
     tokenUser.permission
   );

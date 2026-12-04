@@ -1,5 +1,6 @@
 import * as db from '../../db/connect';
 import CustomError from '../../errors';
+import { Permission, TokenUser } from '../../interfaces/interfaces';
 
 const rolesWithPermissions = [
   { role: 'admin', permission: 7 },
@@ -12,35 +13,36 @@ const rolesWithPermissions = [
  * @param {*} permission Permission from Permission table in db
  * @returns Return permission value
  */
-export const fetchPermissionValue = async (permission, valueType = 'value') => {
+export const fetchPermissionValue = async (permissionName: string, valueType: string = 'value') => {
   // Find permission id
-  const Permissions = await db.query(
+  const permissions: Permission[] = await db.query(
       `SELECT * FROM permissions WHERE name = $1`,
-      [permission]
+      [permissionName]
     )
-    .then((result) => result)
-    .catch((err) => []);
+    .then((result: Permission[]) => result)
+    .catch((error: Error) => []);
 
   // If no permission like provided
-  if (!Permissions) {
+  if (!permissions) {
     return 0;
   }
 
   if (valueType === 'deleteValue') {
-    return Permissions[0].deletevalue;
-  } else {
-    return Permissions[0].value;
+    return permissions[0].deletevalue;
+  }
+  else {
+    return permissions[0].value;
   }
 }
 
 /**
  * Check if user has specyfic permission
  * @param {Object} user Contain permission number
- * @param {String} permission Permission from Permission table in db
+ * @param {String} permissionName Permission from Permission table in db
  * @returns 1 if User has permission or 0 if hasn't
  */
-export const checkPermission = async (user: any, permission) => {
-  const value = await fetchPermissionValue(permission);
+export const checkPermission = async (user: TokenUser, permissionName: string) => {
+  const value = await fetchPermissionValue(permissionName);
 
   // If no permission like provided
   if (value === 0) {
@@ -56,7 +58,7 @@ export const checkPermission = async (user: any, permission) => {
  * @param {String} role Role from Role table in mongodb
  * @returns Number of permission or 0 if role doesn't exist
  */
-export const permissionByRole = (role) => {
+export const permissionByRole = (role: string) => {
   const roleWithPermission = rolesWithPermissions.find(element => 
     element.role === role
   );
@@ -74,21 +76,21 @@ export const permissionByRole = (role) => {
  * @param {number} number Permission value 
  * @returns Array of permissions which user possess
  */
-export const convertPermissionNumberToArray = async (number) => {
+export const convertPermissionNumberToArray = async (permissionNumber: number) => {
   // Fetch permissions
-  const permissions: any = await db.query('SELECT * FROM permissions', [])
-    .then((result) => result)
-    .catch((err) => {
-      throw new CustomError.BadRequestError(`No permission with id: ${number}`);
+  const permissions: Permission[] = await db.query('SELECT * FROM permissions', [])
+    .then((result: Permission[]) => result)
+    .catch((err: Error) => {
+      throw new CustomError.BadRequestError(`No permission with id: ${permissionNumber}`);
     });
 
   // Add only permission which user possess
-  let result = [];
+  let results: string[] = [];
   permissions.forEach(permission => {
-    if (number & (2**permission.value === 2**permission.value) as any) {
-      result.push(permission.name);
+    if (permissionNumber & (2**permission.value === 2**permission.value) as any) {
+      results.push(permission.name);
     }
   });
 
-  return result;
+  return results;
 }

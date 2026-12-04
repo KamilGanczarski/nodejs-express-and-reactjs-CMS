@@ -1,11 +1,14 @@
 import { StatusCodes } from 'http-status-codes';
 import { CustomAPIError } from '../errors/custom-api';
+import { ErrorRequestHandler } from 'express';
 
-export const errorHandlerMiddleware = (err, req, res, next) => {
+export const errorHandlerMiddleware: ErrorRequestHandler = (err, req, res, next) => {
   if (err instanceof CustomAPIError) {
-    return res.status(err.statusCode).json({ msg: err.message })
+    res.status(err.statusCode || StatusCodes.BAD_REQUEST).json({ msg: err.message })
+    return;
   }
-  return res
+
+  res
     .status(StatusCodes.INTERNAL_SERVER_ERROR)
     .send({ msg: 'Something went wrong try again later' })
 }

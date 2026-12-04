@@ -6,7 +6,7 @@ import {
   UserFrontendModel,
   fetchUsersParams,
   ScopeBtnModel,
-  acriveEnum,
+  activeEnum,
   SortValueModel
 } from '../../../interfaces/interfaces';
 import { baseApiUrl, axiosHeaders } from '../../../utils/tokenAPI';
@@ -61,7 +61,7 @@ export default function UsersTable({ userType }: Props) {
    * @param {Boolean} reverse Descending or ascending order
    */
    const sortUsers = (value: string, n: number, reverse: boolean = false):void => {
-    let active: acriveEnum = 'up';
+    let active: activeEnum = 'up';
     if (value === prevSort && SortValues[n].active === 'down' || reverse) {
       value = `${value} DESC`;
       setSortParams(`${value}`);

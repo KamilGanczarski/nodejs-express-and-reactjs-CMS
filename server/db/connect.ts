@@ -6,9 +6,9 @@ const client = new Client({
 
 client.connect();
 
-export const query = (text, params) => {
+export const query = (text: string, params: any[]): any => {
   return new Promise((resolve, reject) => {
-    client.query(text, params, (err, res) => {
+    client.query(text, params, (err: Error | null, res: any) => {
       if (err) {
         return reject(err);
       }

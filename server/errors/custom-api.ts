@@ -1,6 +1,8 @@
+import { StatusCodes } from 'http-status-codes';
+
 export class CustomAPIError extends Error {
-  constructor(message) {
+  constructor(message: string) {
     super(message)
   }
-  statusCode: number;
+  statusCode: StatusCodes | undefined;
 }

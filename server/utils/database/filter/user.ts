@@ -1,5 +1,7 @@
-export const operatorsMap = [ '>', '>=', '=', '<=', '<' ];
-export const filterUserOptions = [
+import { FilterUserOption } from "../../../interfaces/interfaces";
+
+export const operatorsMap: string[] = [ '>', '>=', '=', '<=', '<' ];
+export const filterUserOptions: FilterUserOption[] = [
   {
     req: 'id',
     table: 'users',
@@ -62,7 +64,7 @@ export const filterUserOptions = [
  * @param   {array} params Array of params
  * @returns Part of pgSQL query
  */
-export const setFilterQuery = (numericFilters, operatorsMap, options, query) => {
+export const setFilterQuery = (numericFilters: string[], operatorsMap: string[], options: FilterUserOption[], query: any) => {
   let and = '';
   numericFilters.forEach(filter => {
     const inOperators = operatorsMap.find(operator => 

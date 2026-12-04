@@ -5,10 +5,18 @@ export const userQuery = ({
   sort = '',
   pagination = '',
   password = false
+}: {
+  userCondition?: string;
+  roleCondition?: string;
+  contractCondition?: string;
+  sort?: string;
+  pagination?: string;
+  password?: boolean;
 }) => {
   return `SELECT
     users.id,
     users.login,
+    users.email,
     users.event,
     ${password ? 'users.password,' : ''}
     users.passwordExpiryDate,
@@ -16,6 +24,7 @@ export const userQuery = ({
     users.date,
     users.expiryDate,
     users.dir,
+    users.disabled,
     (
       SELECT jsonb_agg(nested_roles)
       FROM (

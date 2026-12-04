@@ -1,6 +1,9 @@
 export const pageQuery = ({
   pageRolesCondition = '',
   userCondition = ''
+}: {
+  pageRolesCondition?: string;
+  userCondition?: string;
 }) => {
   // Join user table due to the check user id
   userCondition = `INNER JOIN users ON (users.id = pages.user_id) ${userCondition}`;

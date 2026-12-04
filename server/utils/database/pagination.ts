@@ -4,8 +4,6 @@
  * @param {number} page Numbers which page return
  * @returns Part of sql query in string
  */
-export const setPagination = (perPage, page) => {
-  perPage = parseInt(perPage);
-  page = parseInt(page);
+export const setPagination = (perPage: number, page: number) => {
   return `OFFSET ${perPage * page} ROWS FETCH NEXT ${perPage} ROWS ONLY`;
 }

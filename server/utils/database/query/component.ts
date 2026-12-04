@@ -1,5 +1,7 @@
 export const componentQuery = ({
   componentCondition = ''
+}: {
+  componentCondition?: string
 }) => {
   return `SELECT
     components.*,

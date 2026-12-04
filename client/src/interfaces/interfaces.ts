@@ -7,14 +7,6 @@ interface ContractModel {
   user_id: number;
 }
 
-// Date interface
-export interface ShowDateModel {
-  date: string;
-  passed: string;
-  expiryDate: string;
-  passedEnd: string;
-}
-
 // Role interface
 export interface RoleModel {
   id: number;
@@ -33,6 +25,14 @@ export interface UserModel {
   permission: number;
   roles: RoleModel[];
   contract: ContractModel[];
+}
+
+// Date interface
+export interface ShowDateModel {
+  date: string;
+  passed: string;
+  expiryDate: string;
+  passedEnd: string;
 }
 
 interface FileModel {
@@ -56,14 +56,18 @@ export interface UserFrontendModel {
 }
 
 // Token iterface the same like token from server
+export interface TokenUserModel {
+  userId: string,
+  login: string,
+  permission: number,
+  role: string,
+  passwordExpiryDate: string,
+  permissions?: string[]
+  changePassword?: boolean
+}
+
 export interface TokenModel {
-  user: {
-    userId: string;
-    login: string;
-    permission: number;
-    role: string;
-    changePassword: Boolean;
-  }
+  user: TokenUserModel
 }
 
 // Permission token
@@ -88,12 +92,12 @@ export interface ScopeBtnModel {
   active: string;
 }
 
-export type acriveEnum = 'down' | 'up' | 'no';
+export type activeEnum = 'down' | 'up' | 'no';
 
 export interface SortValueModel {
   id: number;
   value: string;
-  active: acriveEnum;
+  active: activeEnum;
   name: string;
   sortable: boolean;
 }

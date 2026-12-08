@@ -115,6 +115,13 @@
   color: #fff;
 }
 
+.text-hover-theme:focus,
+.text-hover-custom:focus,
+.text-hover-danger:focus,
+.text-hover-light:focus {
+  border-color: transparent !important;
+}
+
 .text-huge-2 {
   font-size: 80px;
 }

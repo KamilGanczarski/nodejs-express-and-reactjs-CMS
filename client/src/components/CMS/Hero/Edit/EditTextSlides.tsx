@@ -53,7 +53,7 @@ export default function EditTextSlidess({
       {/* <div className="text-center pt-3">
         <button
           onClick={addNewTextContainer}
-          className="btn btn-sm px-4 text-custom btn-circle-custom border-cutom btn-shine btn-shine-hover">
+          className="btn btn-sm px-4 text-custom btn-circle-custom border-custom btn-shine btn-shine-hover">
           Add new text container
           <i className="icon-plus m-0 text-cutom"></i>
         </button>

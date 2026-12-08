@@ -114,7 +114,7 @@ export default function EditTextSlide({
               <div className="w-auto px-1">
                 <button
                   onClick={addText}
-                  className="btn btn-sm text-custom btn-circle-custom border-cutom btn-shine btn-shine-hover">
+                  className="btn btn-sm text-custom btn-circle-custom border-custom btn-shine btn-shine-hover">
                   <i className="icon-plus m-0 text-cutom"></i>
                 </button>
               </div>

@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { jwtDecode } from "jwt-decode";
 
 // Utils
-import { TokenModel } from '../interfaces/interfaces';
+import { TokenUserModel } from '../interfaces/interfaces';
 import {
   baseApiUrl,
   axiosHeaders,
   redirectAfterLogin,
-  getTokenDecoded,
-  redirectTo
+  redirectTo,
+  checkValidToken
 } from '../utils/tokenAPI';
 
 // Components
@@ -26,20 +25,18 @@ export default function SetOwnPassword({}: Props) {
   const [repeatPassword, setRepeatPassword] = useState('');
   const [loginResponse, setLoginResponse] = useState('');
 
-  const setLoginFromToken = () => {
-    const decodedToken: TokenModel = getTokenDecoded();
-    setLogin(decodedToken.user.login);
+  const setUserLogin = async () => {
+    const user: TokenUserModel = await checkValidToken();
+    setLogin(user.login);
 
     // Redirect if no need to change password
-    if (!decodedToken.user.changePassword) {
+    if (!user.changePassword) {
       redirectTo('/login');
     }
   }
 
   const onSubmitHandler = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    // If token in local storage is set
-    if (!localStorage.token) return;
 
     if (password !== repeatPassword) {
       setLoginResponse('Passwords should be the same');
@@ -53,12 +50,12 @@ export default function SetOwnPassword({}: Props) {
         password: password
       }, axiosHeaders)
       .then((response) => {
-        if (response.data.token) {
-          // Set token from local storage
-          localStorage.setItem('token', response.data.token);
-          const decodedToken: TokenModel = jwtDecode(response.data.token);
-          redirectAfterLogin(decodedToken.user.role);
+        if (!response?.data?.user) {
+          return 'Error during changing password';
         }
+
+        const user: TokenUserModel = response.data.user;
+        redirectAfterLogin(user.role);
       })
       .catch(error => {
         if (error.response.data.msg) {
@@ -68,7 +65,7 @@ export default function SetOwnPassword({}: Props) {
   }
 
   useEffect(() => {
-    setLoginFromToken();
+    setUserLogin();
   }, []);
 
   return (

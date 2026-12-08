@@ -9,6 +9,7 @@ const getJwtSecret = (): string => {
   if (!process?.env?.JWT_SECRET) {
     throw new Error('JWT_SECRET is not defined in environment variables');
   }
+
   return process.env.JWT_SECRET;
 }
 
@@ -33,16 +34,14 @@ export const isTokenValid = ({ token }: { token: string }) => <jwt.UserJwtPayloa
 
 export const attachCookiesToResponse = ({ res, user }: { res: Response; user: TokenUser }) => {
   const token = createJWT({ payload: { user } });
-  const oneDay = 86400000;
+  const expirationTime = Number(process.env.JWT_LIFETIME);
 
   res.cookie('token', token, {
     httpOnly: true,
-    expires: new Date(Date.now() + oneDay),
+    expires: new Date(Date.now() + expirationTime),
     secure: process.env.NODE_ENV === 'production',
-    signed: true
+    sameSite: "lax"
   });
-
-  return token;
 }
 
 /**
@@ -59,5 +58,6 @@ export const createToken = async (res: Response, user: UserModel) => {
   // Convert timestamp from pgsql to js date
   const passwordExpiryDate = new Date(tokenUser.passwordExpiryDate);
   tokenUser.changePassword = compareDates(passwordExpiryDate, new Date);
-  return attachCookiesToResponse({ res, user: { ...tokenUser } });
+  attachCookiesToResponse({ res, user: { ...tokenUser } });
+  return tokenUser;
 }

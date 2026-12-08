@@ -91,13 +91,10 @@ export default function UsersTable({ userType }: Props) {
     filter = filter ? filter : filterParams;
     perPage = perPage ? perPage : rowsPerPage;
 
-    // If token in local storage is set
-    if (!localStorage.token) return;
-
     try {
       const res = await axios.get(`${baseApiUrl}/api/v1/users`, {
         params: { page, perPage, sort, filter },
-        headers: axiosHeaders.headers
+        ...axiosHeaders
       });
 
       let newUsers: any[] = res.data.users;

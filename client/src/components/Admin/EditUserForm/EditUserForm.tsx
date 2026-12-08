@@ -24,9 +24,6 @@ export default function EditUserForm({ userId, editLoggedUser }: Props) {
   const [roles, setRoles] = useState<RoleModel[]>([]);
 
   const fetchRoles = async () => {
-    // If token in local storage is set
-    if (!localStorage.token) return;
-
     await axios.get(`${baseApiUrl}/api/v1/roles`, axiosHeaders)
       .then(res => {
         if (res.data.roles) {
@@ -39,9 +36,6 @@ export default function EditUserForm({ userId, editLoggedUser }: Props) {
   }
 
   const fetchUser = async (id: string) => {
-    // If token in local storage is set
-    if (!localStorage.token) return;
-
     try {
       const res = await axios.get(`${baseApiUrl}/api/v1/users/${id}`, axiosHeaders)
       const user = res.data.user;
@@ -82,9 +76,6 @@ export default function EditUserForm({ userId, editLoggedUser }: Props) {
   const editUserForm = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
 
-    // If token in local storage is set
-    if (!localStorage.token) return;
-
     axios.patch(`${baseApiUrl}/api/v1/users`, {
         userId: userId,
         login: login,
@@ -109,9 +100,6 @@ export default function EditUserForm({ userId, editLoggedUser }: Props) {
    * Send requst to user to delete user
    */
   const deleteUser = () => {
-    // If token in local storage is set
-    if (!localStorage.token) return;
-
     axios.delete(`${baseApiUrl}/api/v1/users`, {
         data: { id: userId },
         headers: axiosHeaders.headers

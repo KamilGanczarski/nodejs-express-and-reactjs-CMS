@@ -3,8 +3,8 @@ import { useParams } from 'react-router-dom';
 import axios from 'axios';
 
 // Utils
-import { UserModel, TokenModel } from '../../interfaces/interfaces';
-import { baseApiUrl, axiosHeaders, getTokenDecoded } from '../../utils/tokenAPI';
+import { UserModel, TokenUserModel } from '../../interfaces/interfaces';
+import { baseApiUrl, axiosHeaders, checkValidToken } from '../../utils/tokenAPI';
 
 // Components
 import Sidebar from '../../components/Sidebar/Sidebar';
@@ -27,19 +27,19 @@ export default function EditUser({}: Props) {
   const [User, setUser] = useState<UserModel>();
   const [editLoggedUser, setEditLoggedUser] = useState(false);
 
-  const checkUser = () => {
-    // If token in local storage is set
-    if (!localStorage.token) return;
-
-    const decodedToken: TokenModel = getTokenDecoded();
+  const checkUser = async () => {
+    const user: TokenUserModel = await checkValidToken();
     let currectUserId: string = '';
-    if (!propsUserId || propsUserId === decodedToken.user.userId) {
+
+    if (!propsUserId || propsUserId === user.userId) {
       setEditLoggedUser(true);
-      currectUserId = decodedToken.user.userId;
-    } else {
+      currectUserId = user.userId;
+    }
+    else {
       setEditLoggedUser(false);
       currectUserId = propsUserId;
     }
+
     setUserId(currectUserId);
     fetchCurrentUser(currectUserId);
   }

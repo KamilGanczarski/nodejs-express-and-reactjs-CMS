@@ -22,12 +22,8 @@ export default function Login({}: Props) {
   const onSubmitHandler = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    // Remove token from local storage
-    localStorage.removeItem('token');
     setLoginResponse('');
-
     const response = await loginToServer(login, password);
-    console.log(response)
     setPassword('');
     setLoginResponse(response);
   }

@@ -36,8 +36,8 @@ export const login = async (req, res) => {
   }
 
   // Set new token
-  const token = await createToken(res, user);
-  res.status(StatusCodes.OK).json({ token: `Bearer ${token}` });
+  const tokenUser = await createToken(res, user);
+  res.status(StatusCodes.OK).json({ user: tokenUser });
 }
 
 export const logout = (req, res) => {
@@ -49,7 +49,7 @@ export const logout = (req, res) => {
 }
 
 export const checkValidToken = (req, res) => {
-  res.status(StatusCodes.OK).json({ token: req.headers.authorization });
+  res.status(StatusCodes.OK).json({ user: req.user });
 }
 
 export const changePassword = async (req, res) => {
@@ -103,8 +103,8 @@ export const changePassword = async (req, res) => {
     });
 
   // Set new token
-  const token = await createToken(res, newUser);
-  res.status(StatusCodes.OK).json({ token: `Bearer ${token}` });
+  const tokenUser = await createToken(res, newUser);
+  res.status(StatusCodes.OK).json({ user: tokenUser });
 }
 
 export const resetDB = async (req, res) => {

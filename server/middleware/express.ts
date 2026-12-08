@@ -7,7 +7,6 @@ import fileupload from 'express-fileupload';
 import bodyParser from 'body-parser';
 
 export default (app: express.Application) => {
-  app.use(cors());
   // Morgan
   app.use(morgan('dev'));
 
@@ -17,6 +16,12 @@ export default (app: express.Application) => {
   // Body parser
   app.use(bodyParser.json());
   app.use(bodyParser.urlencoded({ extended: true }));
+
+  // Cors
+  app.use(cors({
+      credentials: true,
+      origin: process.env.FRONTEND_URL
+  }));
 
   // Flash
   app.use(flash());

@@ -24,9 +24,6 @@ export default function ManagePermissions({
   const deletePermission: string[] = [];
 
   const fetchPermissions = async () => {
-    // If token in local storage is set
-    if (!localStorage.token) return;
-
     await axios.get(`${baseApiUrl}/api/v1/permissions`, axiosHeaders)
       .then(res => {
         if (res.data.permissions) {
@@ -49,9 +46,6 @@ export default function ManagePermissions({
   }
 
   const changePermission = async (name: string, checked: boolean) => {
-    // If token in local storage is set
-    if (!localStorage.token) return;
-
     if (checked) {
       addPermission.push(name);
     } else {

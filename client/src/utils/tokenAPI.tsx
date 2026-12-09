@@ -1,4 +1,4 @@
-import axios, { AxiosRequestConfig } from 'axios';
+import axios, { AxiosError, AxiosRequestConfig } from 'axios';
 import { TokenUserModel } from '../interfaces/interfaces';
 
 export const baseApiUrl = 'http://localhost:3001';
@@ -32,24 +32,9 @@ export const redirectAfterLogin = (permission: string) => {
 export const checkValidToken = async (): Promise<TokenUserModel> => {
   return await axios.get(`${baseApiUrl}/api/v1/auth/check-token`, axiosHeaders)
     .then(res => res.data.user)
-    .catch(error => {
-      throw new Error(error);
+    .catch((error: AxiosError) => {
+      throw error.response;
     });
-}
-
-// Redirect if token is valid
-export const redirectIfValidToken = async () => {
-  try {
-    const user: TokenUserModel = await checkValidToken();
-    if (user.changePassword) {
-      redirectTo('/change-password');
-      return;
-    }
-
-    redirectAfterLogin(user.role);
-  } catch (error: any) {
-    console.log(error.message)
-  }
 }
 
 // Redirect to with parameters (optionally)

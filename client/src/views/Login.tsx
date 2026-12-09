@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
-
-// Utils
 import {
-  redirectIfValidToken,
-  loginToServer
+  loginToServer,
+  redirectTo,
+  redirectAfterLogin,
+  checkValidToken
 } from '../utils/tokenAPI';
-
-// Components
+import { TokenUserModel } from '../interfaces/interfaces';
 import CustomInput from '../components/CustomElements/CustomInput';
 
 // Style
@@ -18,6 +17,23 @@ export default function Login({}: Props) {
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
   const [loginResponse, setLoginResponse] = useState('');
+
+  // Redirect if token is valid
+  const redirectIfValidToken = async () => {
+    try {
+      const user: TokenUserModel = await checkValidToken();
+      if (user.changePassword) {
+        redirectTo('/change-password');
+        return;
+      }
+
+      redirectAfterLogin(user.role);
+    } catch (error: any) {
+      if (error.status === 401) return;
+
+      setLoginResponse(error.data.msg);
+    }
+  }
 
   const onSubmitHandler = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-
-// Utils
 import { TokenUserModel } from '../interfaces/interfaces';
 import {
   baseApiUrl,
@@ -10,8 +8,6 @@ import {
   redirectTo,
   checkValidToken
 } from '../utils/tokenAPI';
-
-// Components
 import CustomInput from '../components/CustomElements/CustomInput';
 
 // Style
@@ -26,11 +22,15 @@ export default function SetOwnPassword({}: Props) {
   const [loginResponse, setLoginResponse] = useState('');
 
   const setUserLogin = async () => {
-    const user: TokenUserModel = await checkValidToken();
-    setLogin(user.login);
+    try {
+      const user: TokenUserModel = await checkValidToken();
+      setLogin(user.login);
 
-    // Redirect if no need to change password
-    if (!user.changePassword) {
+      // Redirect if no need to change password
+      if (!user.changePassword) {
+        redirectTo('/login');
+      }
+    } catch (error) {
       redirectTo('/login');
     }
   }

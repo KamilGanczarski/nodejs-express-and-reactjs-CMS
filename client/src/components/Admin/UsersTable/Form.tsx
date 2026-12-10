@@ -91,7 +91,7 @@ export default function Form({ userType, fetchData }: Props) {
           <div className="w-100 px-0">
             <CustomInput
               type='text'
-              name='login'
+              name='new-user-login'
               label='Login'
               value={login}
               setValue={setLogin}
@@ -106,7 +106,7 @@ export default function Form({ userType, fetchData }: Props) {
           <div className="w-100 px-0">
             <CustomInput
               type='password'
-              name='password'
+              name='new-user-password'
               label='Password'
               value={password}
               setValue={setPassword}
@@ -120,7 +120,7 @@ export default function Form({ userType, fetchData }: Props) {
         <div className="w-100 px-0 mb-3">
           <CustomInput
             type='text'
-            name='event'
+            name='new-user-event'
             label='Event name'
             value={event}
             setValue={setEvent}
@@ -133,7 +133,7 @@ export default function Form({ userType, fetchData }: Props) {
         <div className={showEventDate()}>
           <CustomInput
             type='date'
-            name='event-date'
+            name='new-user-event-date'
             label='Event date'
             value={date}
             setValue={setDate}
@@ -146,7 +146,7 @@ export default function Form({ userType, fetchData }: Props) {
         <div className={showExpiryDate()}>
           <CustomInput
             type='date'
-            name='expiry-date'
+            name='new-user-expiry-date'
             label='Expiration date'
             value={expiryDate}
             setValue={setExpiryDate}
@@ -158,7 +158,7 @@ export default function Form({ userType, fetchData }: Props) {
         {/* Contract */}
         <div className="w-100 row pb-3 m-0">
           <CustomSwitch
-            name='contract'
+            name='new-user-contract'
             checked={contract}
             changeValue={changeContractBool}
             disabled={false} />
@@ -171,7 +171,7 @@ export default function Form({ userType, fetchData }: Props) {
         <div className="w-100 px-0 mb-3">
           <CustomInputNumber
             type='text'
-            name='price'
+            name='new-user-price'
             label='Price'
             value={price}
             setValue={setPrice}
@@ -184,7 +184,7 @@ export default function Form({ userType, fetchData }: Props) {
         <div className="w-100 px-0 mb-3">
           <CustomInputNumber
             type='text'
-            name='advance'
+            name='new-user-advance'
             label='Down payment'
             value={advance}
             setValue={setAdvance}
@@ -197,7 +197,7 @@ export default function Form({ userType, fetchData }: Props) {
         <div className="w-100 px-0 mb-3">
           <CustomInputNumber
             type='text'
-            name='howMuchPaid'
+            name='new-user-how-much-paid'
             label='How much paid'
             value={howMuchPaid}
             setValue={setHowMuchPaid}
@@ -206,12 +206,12 @@ export default function Form({ userType, fetchData }: Props) {
             pxLg='0' />
         </div>
 
-        <input type="hidden" name="permission" value={userType} />
+        <input type="hidden" name="new-user-permission" value={userType} />
 
         <button
           type="submit"
-          className="btn btn-sm w-auto text-custom btn-rounded border-custom btn-shine btn-shine-hover">
-          <span className="small font-weight-bold">Add</span>
+          className="btn btn-sm w-auto m-2 fw-bold btn-theme btn-rounded">
+          Add
         </button>
       </form>
     </CustomModal>

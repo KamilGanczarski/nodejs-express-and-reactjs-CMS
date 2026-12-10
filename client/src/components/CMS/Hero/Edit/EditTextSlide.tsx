@@ -70,10 +70,11 @@ export default function EditTextSlide({
         onClick={() => setOpen(!open)}
         aria-controls={`edit-text-slide-collapse-${textSlide[0].id}`}
         aria-expanded={open}
-        className="w-100 ps-4 pe-0 d-flex align-items-center bg-transparent text-hover-theme rounded-0 border-0 border-bottom border-theme collapsed right-rotate">
+        className="w-100 ps-4 pe-0 d-flex align-items-center bg-transparent text-with-underline-hover-theme rounded-0 border-0 border-bottom border-theme collapsed right-rotate">
         <span className="fw-bold">{textSlide[0].name}</span>
         <i className="icon-right-open text-h5 m-0 collapse-icon-rotate ms-auto me-3"></i>
       </Button>
+
       <Collapse in={open}>
         <div id={`edit-text-slide-collapse-${textSlide[0].id}`}>
           <div className="w-100 row p-3 pt-4 m-0">

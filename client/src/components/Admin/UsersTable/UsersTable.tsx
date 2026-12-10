@@ -138,10 +138,10 @@ export default function UsersTable({ userType }: Props) {
           <div className="col-12 col-lg-7 px-0 pb-1 m-0 d-flex justify-content-end align-items-end">
             {/* Add user - toggle modal */}
             <button
-              className="btn btn-sm fw-bold text-hover-theme btn-slide-icon"
+              className="btn btn-sm fw-bold text-hover-custom btn-slide-icon"
               onClick={()=>showModal('add-user')}>
-              <span className="text-theme">Add</span>
-              <i className="icon-plus theme"></i>
+              <span className="text-custom">Add</span>
+              <i className="icon-plus custom"></i>
             </button>
 
             {/* Set tables scope */}

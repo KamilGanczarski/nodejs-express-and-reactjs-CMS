@@ -10,11 +10,16 @@
   font : normal 400 20px/1 'Josefin Sans', sans-serif;
   letter-spacing: .1em;
   text-decoration: none;
+  border: none;
   -webkit-transition: opacity .3s ease;
      -moz-transition: opacity .3s ease;
       -ms-transition: opacity .3s ease;
        -o-transition: opacity .3s ease;
           transition: opacity .3s ease;
+}
+
+.arrows-animation:focus {
+  border: none !important;
 }
 
 .arrows-animation.center {

@@ -38,52 +38,71 @@
 }
 
 // Text hover theme
-.text-hover-theme {
+.text-hover-theme,
+.text-hover-theme:disabled {
   color: var(--text-hover-before);
 }
 
-.text-hover-theme:disabled {
-  color: var(--text-hover-before) !important;
-}
-
-.text-hover-theme:hover {
-  color: var(--text-hover-after);
-}
-
+.text-hover-theme:hover,
+.text-hover-theme:active,
 .text-hover-theme.active {
-  color: var(--text-hover-after);
+  color: var(--text-hover-after) !important;
 }
 
-.text-hover-custom {
-  color: $main-color;
-}
-
+// Text hover custom
+.text-hover-custom,
 .text-hover-custom:disabled {
   color: $main-color !important;
 }
 
-.text-hover-custom:hover {
-  color: $main-color-dark;
-}
-
+.text-hover-custom:hover,
+.text-hover-custom:active,
 .text-hover-custom.active {
-  color: $main-color-dark;
+  color: $main-color-dark !important;
 }
 
-.text-hover-danger {
-  color: #ed4656;
-}
-
+// Text hover danger
+.text-hover-danger,
 .text-hover-danger:disabled {
-  color: #ed4656 !important;
+  color: $color-danger !important;
 }
 
-.text-hover-danger:hover {
-  color: #c81222;
-}
-
+.text-hover-danger:hover,
+.text-hover-danger:active,
 .text-hover-danger.active {
-  color: #c81222;
+  color: $color-danger-hover !important;
+}
+
+// Text hover light
+.text-hover-light,
+.text-hover-light:disabled {
+  color: #aaa !important;
+}
+
+.text-hover-light:hover,
+.text-hover-light:active,
+.text-hover-light.active {
+  color: #fff !important;
+}
+
+.text-hover-theme:focus,
+.text-hover-theme.show,
+.text-hover-custom:focus,
+.text-hover-danger:focus,
+.text-hover-light:focus {
+  border-color: transparent !important;
+}
+
+// Text with underline hover light
+.text-with-underline-hover-theme,
+.text-with-underline-hover-theme:disabled {
+  color: var(--text-hover-before);
+}
+
+.text-with-underline-hover-theme:hover,
+.text-with-underline-hover-theme:active,
+.text-with-underline-hover-theme.active {
+  color: var(--text-hover-after) !important;
 }
 
 .text-light-important {
@@ -96,30 +115,6 @@
 
 .text-error {
   color: #ff3040 !important;
-}
-
-// Text hover
-.text-hover-light {
-  color: #aaa;
-}
-
-.text-hover-light:disabled {
-  color: #aaa !important;
-}
-
-.text-hover-light:hover {
-  color: #fff;
-}
-
-.text-hover-light.active {
-  color: #fff;
-}
-
-.text-hover-theme:focus,
-.text-hover-custom:focus,
-.text-hover-danger:focus,
-.text-hover-light:focus {
-  border-color: transparent !important;
 }
 
 .text-huge-2 {

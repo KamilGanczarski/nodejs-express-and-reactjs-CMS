@@ -58,7 +58,7 @@ export default function ScopeBtn({
   return (
     <div className="dropdown w-auto">
       <button
-        className="btn btn-sm w-auto fw-bold btn-slide-icon"
+        className="btn btn-sm w-auto fw-bold text-hover-theme btn-slide-icon"
         id="dropdown-menu-5"
         data-bs-toggle="dropdown"
         aria-expanded="false">

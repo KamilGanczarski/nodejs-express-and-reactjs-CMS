@@ -211,9 +211,12 @@
    color: #f8f9fa !important;
 }
 
-.btn-ghost:hover {
-   background: #000000a0;
+.btn-ghost:hover,
+.btn-ghost:active,
+.btn-ghost:focus {
+   background: #000000a0 !important;
    color: #f8f9fa !important;
+   border-color: transparent !important;
 }
 
 // Circle button with animation icon inside
@@ -280,7 +283,7 @@
    padding-right: 30px !important;
 }
 
-.btn-slide-icon.show,
+.btn-slide-icon.show,  
 .btn-slide-icon:hover {
    padding-left: 20px !important;
    padding-right: 40px !important;
@@ -355,4 +358,38 @@
 
 .accordion-item.bg-transparent  > h2 >  button::after {
    display: none;
+}
+
+.btn-theme {
+   background: $main-color !important;
+   color: #fff !important;
+   border-color: $main-color !important;
+}
+
+.btn-theme:hover {
+   background: $main-color-dark !important;
+   border-color: $main-color-dark !important;
+}
+
+.btn-custom-secondary {
+   background: transparent !important;
+   color: var(--text-hover-before) !important;
+   border-color: var(--text-hover-before) !important;
+}
+
+.btn-custom-secondary:hover {
+   background: transparent !important;
+   color: var(--text-hover-after) !important;
+   border-color: var(--text-hover-after) !important;
+}
+
+.btn-custom-danger {
+   background: $color-danger !important;
+   color: #fff !important;
+   border-color: $color-danger !important;
+}
+
+.btn-custom-danger:hover {
+   background: $color-danger-hover !important;
+   border-color: $color-danger-hover !important;
 }

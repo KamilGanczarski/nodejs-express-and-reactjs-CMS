@@ -229,14 +229,14 @@ export default function EditUserForm({ userId, editLoggedUser }: Props) {
           {/* Submit */}
           <button
             type="submit"
-            className="btn btn-sm p-2 m-1 fw-bold text-hover-custom">
+            className="btn btn-sm m-2 fw-bold btn-theme btn-rounded">
             Submit
           </button>
 
           {/* Refresh */}
           <button
             type="button"
-            className="btn btn-sm p-2 m-1 fw-bold text-hover-theme"
+            className="btn btn-sm m-2 fw-bold btn-custom-secondary btn-rounded"
             onClick={()=>fetchUser(userId)}>
             Refresh
             <i className="icon-arrows-ccw h6"></i>
@@ -246,7 +246,7 @@ export default function EditUserForm({ userId, editLoggedUser }: Props) {
           {!editLoggedUser &&
             <button
               type="submit"
-              className="btn btn-sm p-2 m-1 fw-bold text-hover-theme"
+              className="btn btn-sm m-2 fw-bold btn-custom-secondary btn-rounded"
               onClick={()=>setExpiryDate('')}>
               Expire
             </button>
@@ -256,7 +256,7 @@ export default function EditUserForm({ userId, editLoggedUser }: Props) {
           {!editLoggedUser &&
             <button
               type="button"
-              className="btn btn-sm p-2 m-1 fw-bold text-hover-danger"
+              className="btn btn-sm m-2 fw-bold btn-custom-danger btn-rounded"
               data-bs-dismiss="modal"
               aria-label="Close"
               onClick={deleteUser}>

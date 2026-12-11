@@ -50,12 +50,12 @@ $color-danger-hover: #c81222;
   // Text color
   --text-theme: #0d0d0d;
   --text-theme-1: #343A40;
-  --text-theme-1-disable: #343A4020;
   --text-theme-inv: #f4f4f4;
 
   // Text hover
   --text-hover-before: #666;
   --text-hover-after: #000;
+  --text-hover-disabled: #ddd;
 
   // Border
   --border-theme: #dee2e6;
@@ -72,12 +72,12 @@ $color-danger-hover: #c81222;
   // Text color
   --text-theme: #f8f9fa;
   --text-theme-1: #a3a4a5;
-  --text-theme-1-disable: #a3a4a520;
   --text-theme-inv: #0d0d0d;
 
   // Text hover
   --text-hover-before: #aaa;
   --text-hover-after: #fff;
+  --text-hover-disabled: #333;
 
   // Border
   --border-theme: #343a40;

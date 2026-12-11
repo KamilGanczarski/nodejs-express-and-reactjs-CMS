@@ -23,20 +23,20 @@ export default function SortBtn({
         // Button to sort
         <button
           onClick={()=>sortUsers(value, id)}
-          className="btn btn-sm w-100 px-0 py-2 text-theme-1">
+          className="btn btn-sm w-100 px-0 py-2 text-hover-theme">
           {/* Title */}
           <span className="fw-bold me-2">{name}</span>
 
           {/* Icon */}
           {{
-            'no': <i className="icon-down-open text-theme-1-disable"></i>,
+            'no': <i className="icon-down-open text-hover-disabled"></i>,
             'down': <i className="icon-down-open"></i>,
             'up': <i className="icon-up-open"></i>
           }[active]}
         </button>
         :
         // Simple button
-        <button className="btn btn-sm w-100 px-0 py-2 text-theme-1">
+        <button className="btn btn-sm w-100 px-0 py-2 text-hover-theme">
           {/* Title */}
           <span className="fw-bold me-2">{name}</span>
         </button>

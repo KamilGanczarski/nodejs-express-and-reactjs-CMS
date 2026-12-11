@@ -177,7 +177,7 @@ export default function UsersTable({ userType }: Props) {
                 {/* Gallery preview */}
                 {['customer', 'portfolio history wedding'].includes(userType) &&
                   <th className="py-1 border-0">
-                    <button className="btn btn-sm w-100 px-0 py-2 fw-bold text-theme-1">
+                    <button className="btn btn-sm w-100 px-0 py-2 fw-bold text-hover-theme">
                       Gallery
                     </button>
                   </th>
@@ -185,7 +185,7 @@ export default function UsersTable({ userType }: Props) {
 
                 {/* Expand to show more info */}
                 <td className="py-1 border-0">
-                  <button className="btn btn-sm w-100 px-0 py-2 fw-bold text-theme-1">
+                  <button className="btn btn-sm w-100 px-0 py-2 fw-bold text-hover-theme">
                     Expand
                   </button>
                 </td>

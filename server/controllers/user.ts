@@ -11,7 +11,7 @@ import { fetchUserById } from './api/user';
 import { setPagination } from '../utils/database/pagination';
 import { setSortQuery, sortUserOptions } from '../utils/database/sort/user';
 import { filterUserOptions, operatorsMap, setFilterQuery } from '../utils/database/filter/user';
-import { userQuery } from '../utils/database/query/user';
+import { userQuery, usersCountQuery } from '../utils/database/query/user';
 import { generateHash } from '../utils/jwt/password';
 
 const addToQuery = (field, count) => {
@@ -82,14 +82,18 @@ export const getAllUsers = async (req, res) => {
     )
     .then((users) => users)
     .catch((err) => {
-      throw new CustomError.BadRequestError(`No users with this role: ${page}`);
+      throw new CustomError.BadRequestError(`No users with this role: ${filter}`);
     });
 
   for (const user of users) {
     user.permissions = await convertPermissionNumberToArray(user.permission);
   }
 
-  const tableCount = await db.query("SELECT COUNT(*) FROM Users;", [])
+  const tableCount = await db.query(usersCountQuery({
+    userCondition: query.filter.users,
+    roleCondition: query.filter.user_roles,
+    contractCondition: query.filter.contract
+  }), query.params)
     .then(users => users)
     .catch(err => {
       throw new CustomError.BadRequestError('No users');

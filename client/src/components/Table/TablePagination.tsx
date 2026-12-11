@@ -3,6 +3,8 @@ import React from 'react';
 // Utils
 import { fetchUsersParams } from '../../interfaces/interfaces';
 
+import './table-pagination.scss';
+
 interface ScopeBtn {
   value: number;
   active: string;
@@ -61,18 +63,18 @@ export default function TablePagination({
     <article className="col-sm-11 row pb-4 mx-auto justify-content-center">
       <button
         disabled={currPage === 0}
-        className="btn btn-sm w-auto px-1 mx-1 fw-bold text-hover-theme"
+        className="btn btn-sm w-auto px-1 mx-1 fw-bold btn-custom-secondary"
         onClick={()=>changePage(currPage - 1)}>
         <i className="icon-left-open h5 m-0"></i>
       </button>
 
       {paginationBtns.length < 10 &&
-        <div className="w-auto">
+        <div className="w-auto px-0">
           {paginationBtns.map((btn, index) => {
             return (
               <button
                 key={index}
-                className={`btn btn-sm w-auto px-2 mx-1 fw-bold text-hover-theme ${btn.active}`}
+                className={`btn btn-sm w-auto px-2 mx-1 fw-bold pagination-height ${btn.active ? 'btn-theme' : 'btn-custom-secondary'}`}
                 onClick={()=>changePage(btn.value)}>
                 {btn.value + 1}
               </button>
@@ -82,12 +84,12 @@ export default function TablePagination({
       }
 
       {paginationBtns.length >= 10 &&
-        <div className="w-auto">
+        <div className="w-auto px-0">
           {paginationBtns.slice(0, 4).map((btn, index) => {
             return (
               <button
                 key={index}
-                className={`btn btn-sm w-auto px-2 mx-1 fw-bold text-hover-theme ${btn.active}`}
+                className={`btn btn-sm w-auto px-2 mx-1 fw-bold pagination-height ${btn.active ? 'btn-theme' : 'btn-custom-secondary'}`}
                 onClick={()=>changePage(btn.value)}>
                 {btn.value + 1}
               </button>
@@ -97,24 +99,26 @@ export default function TablePagination({
       }
 
       {paginationBtns.length >= 10 &&
-        <form onSubmit={onSubmitHandler} className="w-auto">
+        <form onSubmit={onSubmitHandler} className="w-auto px-1">
           <input
             type="number"
-            className="form-control form-control-sm w-auto mt-1 text-center form-control-short"
+            className="form-control form-control-sm w-auto text-center form-control-short pagination-height"
             value={paginationInput}
+            min={1}
+            max={paginationBtns.length}
             onChange={(e)=>setPaginationInput(e.target.value)} />
         </form>
       }
 
       {paginationBtns.length >= 10 &&
-        <div className="w-auto">
+        <div className="w-auto px-0">
           {paginationBtns
             .slice(paginationBtns.length - 4, paginationBtns.length)
             .map((btn, index) => {
               return (
                 <button
                   key={index}
-                  className={`btn btn-sm w-auto px-2 mx-1 fw-bold text-hover-theme ${btn.active}`}
+                  className={`btn btn-sm w-auto px-2 mx-1 fw-bold pagination-height ${btn.active ? 'btn-theme' : 'btn-custom-secondary'}`}
                   onClick={()=>changePage(btn.value)}>
                   {btn.value + 1}
                 </button>
@@ -126,7 +130,7 @@ export default function TablePagination({
 
       <button
         disabled={currPage === paginationBtns.length - 1}
-        className="btn btn-sm w-auto px-1 mx-1 fw-bold text-hover-theme"
+        className="btn btn-sm w-auto px-1 mx-1 fw-bold btn-custom-secondary"
         onClick={()=>changePage(currPage + 1)}>
         <i className="icon-right-open h5 m-0"></i>
       </button>

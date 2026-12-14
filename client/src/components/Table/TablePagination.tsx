@@ -63,7 +63,7 @@ export default function TablePagination({
     <article className="col-sm-11 row pb-4 mx-auto justify-content-center">
       <button
         disabled={currPage === 0}
-        className="btn btn-sm w-auto px-1 mx-1 fw-bold btn-custom-secondary"
+        className="btn btn-sm w-auto px-1 mx-1 fw-bold btn-custom-secondary pagination-height"
         onClick={()=>changePage(currPage - 1)}>
         <i className="icon-left-open h5 m-0"></i>
       </button>
@@ -130,7 +130,7 @@ export default function TablePagination({
 
       <button
         disabled={currPage === paginationBtns.length - 1}
-        className="btn btn-sm w-auto px-1 mx-1 fw-bold btn-custom-secondary"
+        className="btn btn-sm w-auto px-1 mx-1 fw-bold btn-custom-secondary pagination-height"
         onClick={()=>changePage(currPage + 1)}>
         <i className="icon-right-open h5 m-0"></i>
       </button>

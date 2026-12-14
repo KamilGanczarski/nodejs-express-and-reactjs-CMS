@@ -11,7 +11,7 @@ export default function FooterLarge({}: Props) {
   return (
     <footer
       className="w-100 row px-0 mx-0 mb-0 bg-black text-light">
-      <div className="col-12 row px-4 px-lg-5 pt-5 pb-3 mx-auto transition-effect bg-main">
+      <div className="col-12 row px-4 px-lg-5 pt-5 pb-3 mx-auto transition-effect footer-background">
         <div className="w-100 d-flex align-items-center">
           <div className="col border-custom-left"></div>
           <div className="col border-custom-right"></div>

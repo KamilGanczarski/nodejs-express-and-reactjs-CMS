@@ -24,3 +24,8 @@
 .border-theme {
   border-color: var(--border-theme) !important;
 }
+
+.rounded-custom-right {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}

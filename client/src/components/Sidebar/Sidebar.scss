@@ -136,7 +136,7 @@ body {
 }
 
 .Sidebar.admin > main {
-  min-height: calc(100vh - 166px);
+  min-height: 100vh;
 }
 
 @media (max-width: 1400px) {

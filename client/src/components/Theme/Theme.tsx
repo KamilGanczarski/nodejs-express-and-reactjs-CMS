@@ -13,7 +13,9 @@ export default function Theme({}: Props) {
 
   return (
     <section>
-      <button className="btn" onClick={()=>setNewTheme}>Change theme</button>
+      <button className="btn btn-sm fw-bold btn-theme btn-rounded" onClick={()=>setNewTheme()}>
+        Change theme
+      </button>
     </section>
   );
 }

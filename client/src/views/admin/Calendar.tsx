@@ -2,7 +2,6 @@ import React from 'react';
 
 // Components
 import Sidebar from '../../components/Sidebar/Sidebar';
-import UsersTable from '../../components/Admin/UsersTable/UsersTable';
 
 // Data
 import { sidebarLinks } from '../../components/Sidebar/data';
@@ -27,7 +26,6 @@ export default function Calendar({}: Props) {
         <div className="div-under-navbar"></div>
         <h2 className="py-5 mx-0 my-0 text-center">Calendar</h2>
 
-        <UsersTable userType='event' />
       </main>
     </section>
   )

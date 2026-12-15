@@ -17,7 +17,7 @@ export interface RoleModel {
 export interface UserModel {
   id: number;
   login: string;
-  event: string;
+  description: string;
   passwordexpirydate: string;
   date: string;
   expirydate: string;
@@ -43,7 +43,7 @@ interface FileModel {
 export interface UserFrontendModel {
   id: string;
   login: string;
-  event: string;
+  description: string;
   passwordexpirydate: string;
   date: string;
   dateShow: ShowDateModel;

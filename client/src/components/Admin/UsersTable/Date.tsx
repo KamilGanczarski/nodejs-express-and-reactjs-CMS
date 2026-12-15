@@ -21,20 +21,21 @@ import { ShowDateModel } from '../../../interfaces/interfaces';
  */
 export const calcPassedTime = (date: string): string => {
   const today = new Date();
-  let eventDate = new Date(date);
+  let secondDate = new Date(date);
 
-  let passed = (today.getTime() - eventDate.getTime()) / 1000 / 60 / 60 / 24
-    + leapYears(today) - leapYears(eventDate);
+  let passed = (today.getTime() - secondDate.getTime()) / 1000 / 60 / 60 / 24
+    + leapYears(today) - leapYears(secondDate);
   passed = Math.floor(passed);
 
-  // Before date
+  // Before the date
   if (passed < 0) {
     return `${Math.abs(passed)} days left`;
-  // Today
-  } else if (passed === 0) {
-    return 'Today';
-  // After date
   }
+  // Today
+  else if (passed === 0) {
+    return 'Today';
+  }
+  // After the date
   return `${passed} days have passed`;
 }
 

@@ -13,7 +13,6 @@ export default function TableRow({ RowUser, userType }: Props) {
 
   /**
    * Relocate to preview
-   * @param {Event} e Event from sender
    * @param {Number} id User's id
    */
    const customerPreview = (id: string) => {
@@ -73,7 +72,7 @@ export default function TableRow({ RowUser, userType }: Props) {
           <div className="w-100 bg-black img-16-9-container active">
             <img
               src={`uploads/${User.dir}/md_res_files/${User.files[0].path}`}
-              alt={User.event}
+              alt={User.description}
               className="img-16-9 img-zoom-in" />
             <div className="text-center text-middle-absolute">
               <h6 className="w-100 px-3 m-0 text-light text-middle">
@@ -86,12 +85,12 @@ export default function TableRow({ RowUser, userType }: Props) {
         }
       </td>
 
-      {/* Event name */}
+      {/* Description */}
       <td className="btn-sm" onClick={()=>customerEditLink(User.id)}>
-        {User.event}
+        {User.description}
       </td>
 
-      {/* Event date */}
+      {/* Date */}
       {['customer', 'portfolio history wedding', 'cooperator'].includes(userType) &&
         <td className="btn-sm" onClick={()=>customerEditLink(User.id)}>
           {User.dateShow.date !== '' ?

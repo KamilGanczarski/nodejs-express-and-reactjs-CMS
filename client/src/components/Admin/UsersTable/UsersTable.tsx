@@ -17,10 +17,6 @@ import Form from './Form';
 import TableRow from './User/TableRow';
 import TableRowMobile from './User/TableRowMobile';
 import CollapseTableRow from './User/CollapseTableRow';
-//    Event
-import TableRowEvent from './Event/TableRow';
-import TableRowMobileEvent from './Event/TableRowMobile';
-import CollapseTableRowEvent from './Event/CollapseTableRow';
 //    Table elements
 import ScopeBtn from '../../Table/ScopeBtn';
 import SortBtn from '../../Table/SortBtn';
@@ -32,7 +28,7 @@ import { showModal } from '../../CustomElements/Modal/toogleModal';
 import { prepareDateInUser } from './Date';
 
 // Import data
-import { SortValuesDataUser, SortValuesDataCalendar } from './data'
+import { SortValuesDataUser } from './data'
 
 type Props = {
   userType: string;
@@ -114,17 +110,9 @@ export default function UsersTable({ userType }: Props) {
     }
   }
 
-  const setSortData = () => {
-    if (userType === 'event') {
-      setSortValues(SortValuesDataCalendar);
-    } else {
-      setSortValues(SortValuesDataUser);
-    }
-  }
-
   useEffect(() => {
     fetchData({ sort: '', filter: '', page: 0, perPage: 0 });
-    setSortData();
+    setSortValues(SortValuesDataUser);
   }, []);
 
   return (
@@ -195,20 +183,6 @@ export default function UsersTable({ userType }: Props) {
               {Users.length > 0 ?
                 // Rows with content
                 Users.map((User, index) => {
-                  // Event row
-                  if (userType === 'event') {
-                    return [
-                      <TableRowEvent
-                        key={index} 
-                        RowUser={User}
-                        userType={userType} />,
-                      <CollapseTableRowEvent
-                        key={`collapse-${index}`}
-                        userId={User.id}
-                        login={User.login} />
-                    ]
-                  }
-                  // User row
                   return [
                     <TableRow
                       key={index} 
@@ -224,7 +198,7 @@ export default function UsersTable({ userType }: Props) {
                 // No content
                 <tr className="border-top table-row bg-theme-hover">
                   <td
-                    colSpan={userType === 'event' ? 9 : 7 }
+                    colSpan={7}
                     className="text-center small text-theme-1">
                     No data
                   </td>
@@ -247,15 +221,6 @@ export default function UsersTable({ userType }: Props) {
               {Users.length > 0 ?
                 // Rows with content
                 Users.map((User, index) => {
-                  // Event row
-                  if (userType === 'event') {
-                    return (
-                      <TableRowMobileEvent
-                        key={index}
-                        RowUser={User}
-                        userType={userType} />
-                    )
-                  }
                   return (
                     <TableRowMobile
                       key={index}

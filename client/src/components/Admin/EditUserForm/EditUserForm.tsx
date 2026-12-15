@@ -18,7 +18,7 @@ export default function EditUserForm({ userId, editLoggedUser }: Props) {
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('');
-  const [event, setEvent] = useState('');
+  const [description, setDescription] = useState('');
   const [date, setDate] = useState('');
   const [expiryDate, setExpiryDate] = useState('');
   const [roles, setRoles] = useState<RoleModel[]>([]);
@@ -42,12 +42,12 @@ export default function EditUserForm({ userId, editLoggedUser }: Props) {
       if (user) {
         // Set login
         setLogin(user.login);
-        // Set event name
-        setEvent(user.event);
+        // Set description
+        setDescription(user.description);
         // Set role
         setRole(user.roles[0].value);
 
-        // Set event date
+        // Set date
         if (user.date) {
           const date = new Date(user.date);
           setDate(date.toISOString().substring(0,10));
@@ -55,7 +55,7 @@ export default function EditUserForm({ userId, editLoggedUser }: Props) {
           setDate('');
         }
 
-        // Set event expiration date
+        // Set expiry date
         if (user.expirydate) {
           const expirydate = new Date(user.expirydate);
           setExpiryDate(expirydate.toISOString().substring(0,10));
@@ -81,7 +81,7 @@ export default function EditUserForm({ userId, editLoggedUser }: Props) {
         login: login,
         password: password,
         role: role,
-        event: event,
+        description: description,
         date: date,
         expiryDate: expiryDate
       }, axiosHeaders)
@@ -165,8 +165,8 @@ export default function EditUserForm({ userId, editLoggedUser }: Props) {
             type='text'
             name='edit-description'
             label='Description'
-            value={event}
-            setValue={setEvent}
+            value={description}
+            setValue={setDescription}
             optional={false}
             disabled={false}
             pxLg='4' />
@@ -197,12 +197,12 @@ export default function EditUserForm({ userId, editLoggedUser }: Props) {
           </div>
         }
 
-        {/* Event date */}
+        {/* Date */}
         <div className="col-sm-12 col-xl-6 px-0">
           <CustomInput
             type='date'
-            name='edit-event-date'
-            label='Event date'
+            name='edit-date'
+            label='Date'
             value={date}
             setValue={setDate}
             optional={true}

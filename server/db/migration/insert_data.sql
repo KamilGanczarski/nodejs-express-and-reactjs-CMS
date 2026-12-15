@@ -3,13 +3,12 @@ INSERT INTO user_roles VALUES
   (1, 'admin'),
   (2, 'cooperator'),
   (3, 'user'),
-  (4, 'customer'),
-  (5, 'event');
+  (4, 'customer');
 
 -- TABLE users
 INSERT INTO users (
   login,
-  event,
+  description,
   password,
   passwordExpiryDate,
   permission,
@@ -20,7 +19,7 @@ INSERT INTO users (
 ) VALUES
   (
     'developer',
-    'Developer event',
+    'Developer description',
     '$2a$10$BX4FLipiSs5lHHYNAE71SeTg.UP.w4f/MIkYqW4QZwwJvGOyb7ntK',
     '2022-12-31'::timestamp,
     15,
@@ -58,7 +57,8 @@ INSERT INTO page_roles VALUES
   (2, 'offer'),
   (3, 'portfolio'),
   (4, 'portfolio history wedding'),
-  (5, 'blog');
+  (5, 'blog'),
+  (6, 'event');
 
 -- TABLE pages
 INSERT INTO pages VALUES
@@ -182,7 +182,7 @@ INSERT INTO newsletter VALUES
 -- SELECT
 --   users.id,
 --   users.login,
---   users.event,
+--   users.description,
 --   users.passwordExpiryDate,
 --   users.permission,
 --   users.date,

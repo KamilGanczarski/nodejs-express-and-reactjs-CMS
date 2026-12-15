@@ -1,7 +1,7 @@
 export const sortUserOptions: [string, string][] = [
   ['userId', 'users.id'],
   ['login', 'users.login'],
-  ['event', 'users.event'],
+  ['description', 'users.description'],
   ['date', 'users.date'],
   ['expirydate', 'users.expirydate'],
   ['permission', 'users.permission'],

@@ -116,7 +116,7 @@ export const createUser = async (req, res) => {
     login,
     password,
     role,
-    event,
+    description,
     date,
     expiryDate,
     contract,
@@ -124,7 +124,7 @@ export const createUser = async (req, res) => {
     advance,
     howMuchPaid
   } = req.body;
-  CustomError.requireProvidedValues(login, password, role, event, expiryDate);
+  CustomError.requireProvidedValues(login, password, role, description, expiryDate);
 
   // Find user with this login
   const alreadyCreated = await db.query(
@@ -179,7 +179,7 @@ export const createUser = async (req, res) => {
 
   let queryParams = [
     login,                  // login
-    event,                  // event
+    description,            // description
     generateHash(password), // password
     yesterday,              // passwordExpiryDate
     permissionByRole(role), // permission
@@ -192,7 +192,7 @@ export const createUser = async (req, res) => {
   const newUserId = await db.query(
     `INSERT INTO users (
       login,
-      event,
+      description,
       password,
       passwordExpiryDate,
       permission,
@@ -248,7 +248,7 @@ export const updateUser = async (req, res) => {
   const {
     userId,
     login,
-    event,
+    description,
     changePassword,
     password,
     newPassword,
@@ -278,7 +278,6 @@ export const updateUser = async (req, res) => {
   }
 
   let updateQuery = `UPDATE users SET`;
-  let updateParamsSigns = '';
   let updateParams = [];
 
   // Set new values
@@ -287,9 +286,9 @@ export const updateUser = async (req, res) => {
     updateQuery += addToQuery('login', updateParams.length);
   }
 
-  if (event) {
-    updateParams.push(event);
-    updateQuery += addToQuery('event', updateParams.length);
+  if (description) {
+    updateParams.push(description);
+    updateQuery += addToQuery('description', updateParams.length);
   }
 
   // Check if password is set

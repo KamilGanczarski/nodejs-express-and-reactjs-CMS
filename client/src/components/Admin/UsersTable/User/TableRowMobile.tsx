@@ -55,24 +55,24 @@ export default function TableRowMobile({ RowUser, userType }: Props) {
         {/* Id */}
         <p className="m-0">{User.id}</p>
         
-        {/* Photo and event */}
+        {/* Photo and description */}
         {['customer', 'portfolio history wedding'].includes(userType) && User.files.length > 0 ?
           // Photo
           <div className="w-100 bg-black img-16-9-container active">
             <img
               src={`uploads/${User.dir}/md_res_files/${User.files[0].path}`}
-              alt={User.event}
+              alt={User.description}
               className="img-16-9 img-zoom-in" />
             <div className="text-center text-middle-absolute">
               <h5 className="w-100 px-3 m-0 text-light text-middle">
-                {User.event}
+                {User.description}
               </h5>
             </div>
           </div>
-          // Event
+          // Description
           : ['customer', 'portfolio history wedding'].includes(userType) ?
           <div className="w-100 m-0 mx-auto text-center fw-bold">
-              <h5 className="pt-0 pb-4 m-0">{User.event}</h5>
+              <h5 className="pt-0 pb-4 m-0">{User.description}</h5>
               <p className="text-theme-1">No photo</p>
           </div>
           :
@@ -90,7 +90,7 @@ export default function TableRowMobile({ RowUser, userType }: Props) {
         {/* Date */}
         {['customer', 'portfolio history wedding'].includes(userType) &&
           <p className="py-3 m-0 text-start">
-            <span className="fw-bold">Event date: </span>
+            <span className="fw-bold">Date: </span>
             {User.dateShow.date != null ?
               <span className="text-theme-1">
                 {User.dateShow.date}

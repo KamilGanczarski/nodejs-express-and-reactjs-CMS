@@ -38,7 +38,7 @@ export interface UserModel {
     id: string,
     login: string,
     email: string | null,
-    event: string,
+    description: string,
     passwordexpirydate: string,
     permission: number,
     date: string,

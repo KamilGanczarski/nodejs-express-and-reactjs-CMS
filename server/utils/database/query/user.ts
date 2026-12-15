@@ -17,7 +17,7 @@ export const userQuery = ({
     users.id,
     users.login,
     users.email,
-    users.event,
+    users.description,
     ${password ? 'users.password,' : ''}
     users.passwordExpiryDate,
     users.permission,

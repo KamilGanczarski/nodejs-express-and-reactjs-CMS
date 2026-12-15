@@ -20,7 +20,7 @@ export default function Form({ userType, fetchData }: Props) {
   // Form input values
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
-  const [event, setEvent] = useState('');
+  const [description, setDescription] = useState('');
   const [date, setDate] = useState('');
   const [expiryDate, setExpiryDate] = useState('');
   const [contract, setContract] = useState(false);
@@ -28,14 +28,14 @@ export default function Form({ userType, fetchData }: Props) {
   const [advance, setAdvance] = useState(0);
   const [howMuchPaid, setHowMuchPaid] = useState(0);
 
-  const showEventDate = (): string => {
-    return ['customer', 'event'].includes(userType)
+  const showDate = (): string => {
+    return ['customer'].includes(userType)
       ? 'col-sm-12 col-xl-6 mb-4 ps-0'
       : 'col-sm-12 mb-4 d-none';
   }
 
   const showExpiryDate = (): string => {
-    return ['customer', 'event'].includes(userType)
+    return ['customer'].includes(userType)
       ? 'col-sm-12 col-xl-6 mb-4 pe-0'
       : 'col-sm-12 mb-4';
   }
@@ -45,7 +45,7 @@ export default function Form({ userType, fetchData }: Props) {
     axios.post(`${baseApiUrl}/api/v1/users`, {
         login,
         password,
-        event,
+        description,
         date,
         expiryDate,
         contract,
@@ -116,25 +116,25 @@ export default function Form({ userType, fetchData }: Props) {
           </div>
         }
 
-        {/* Event name */}
+        {/* Description */}
         <div className="w-100 px-0 mb-3">
           <CustomInput
             type='text'
-            name='new-user-event'
-            label='Event name'
-            value={event}
-            setValue={setEvent}
+            name='new-user-description'
+            label='Description'
+            value={description}
+            setValue={setDescription}
             optional={false}
             disabled={false}
             pxLg='0' />
         </div>
 
-        {/* Event date */}
-        <div className={showEventDate()}>
+        {/* Date */}
+        <div className={showDate()}>
           <CustomInput
             type='date'
-            name='new-user-event-date'
-            label='Event date'
+            name='new-user-date'
+            label='Date'
             value={date}
             setValue={setDate}
             optional={true}

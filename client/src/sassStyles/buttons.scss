@@ -95,6 +95,10 @@
    color: #eee !important;
 }
 
+.text-with-underline:focus {
+  border-color: transparent !important;
+}
+
 .hover-dark:hover {
    background: #141414;
 }

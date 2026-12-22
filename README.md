@@ -1,40 +1,57 @@
 # nodejs-express-and-reactjs-CMS
-CMS nodejs with express in backend and reactjs, bootstrap, sass in frontend
+CMS Python with FastAPI or Node.js with Express.js in backend and React, Bootstrap, Sass in frontend
 
-<h3>Setup</h3>
+<h3>Development setup</h3>
+<h4>Clone the repository</h4>
 
-Clone this repository
+Cloning
 ```
 git clone https://github.com/KamilGanczarski/nodejs-express-and-reactjs-CMS.git
 ```
 
-Change directory into this project
+Open directory of the project
 ```
 cd nodejs-express-and-reactjs-CMS
 ```
 
-<h4>Install dependencies</h4>
+<h4>Docker database and Redis setup</h4>
 
-Server
+Both
+```
+$ docker compose up -d
+```
+
+Import database for Node.js server
+```
+$ docker exec -i postgres psql -h localhost near-cms < server/db/migration/init_db.sql black
+$ docker exec -i postgres psql -h localhost near-cms < server/db/migration/insert_data.sql black
+```
+
+Import database for Python server
+```
+$ docker exec -i postgres psql -h localhost near-cms < server-python/app/db/migration/init_db.sql black
+$ docker exec -i postgres psql -h localhost near-cms < server-python/app/db/migration/insert_data.sql black
+```
+
+<h4>Install dependencies and run Python server</h4>
+
+```
+$ uv sync
+$ uv run bash scripts/prestart.sh
+$ uv run fastapi dev
+```
+
+<h4>Install dependencies and run Node.js server</h4>
+
 ```
 npm install
-```
-
-Client
-```
-cd client
-npm install
-```
-
-<h4>Run server</h4>
-
-Server
-```
 npm run dev
 ```
 
-Client
+<h4>Install dependencies and run React frontend</h4>
+
 ```
 cd client
+npm install
 npm run dev
 ```

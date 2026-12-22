@@ -14,9 +14,9 @@ const getJwtSecret = (): string => {
 }
 
 const getJwtLifetime = (): number => {
-  const lifetimeMs = Number(process.env.JWT_LIFETIME);
+  const lifetimeMs = Number(process.env.SESSION_TTL);
   if (!Number.isFinite(lifetimeMs) || lifetimeMs <= 0) {
-    throw new Error('JWT_LIFETIME must be a positive number of milliseconds');
+    throw new Error('SESSION_TTL must be a positive number of milliseconds');
   }
 
   return lifetimeMs / 1000;
@@ -34,7 +34,7 @@ export const isTokenValid = ({ token }: { token: string }) => <jwt.UserJwtPayloa
 
 export const attachCookiesToResponse = ({ res, user }: { res: Response; user: TokenUser }) => {
   const token = createJWT({ payload: { user } });
-  const expirationTime = Number(process.env.JWT_LIFETIME);
+  const expirationTime = Number(process.env.SESSION_TTL);
 
   res.cookie('token', token, {
     httpOnly: true,

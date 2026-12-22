@@ -21,3 +21,6 @@
 
 # Postman copy
 /server/db/postman-collection.json
+
+# IDE
+.vscode/

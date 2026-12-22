@@ -20,7 +20,7 @@ export default (app: express.Application) => {
   // Cors
   app.use(cors({
       credentials: true,
-      origin: process.env.FRONTEND_URL
+      origin: process.env.FRONTEND_HOST?.split(", ")
   }));
 
   // Flash

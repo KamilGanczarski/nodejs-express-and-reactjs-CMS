@@ -8,6 +8,7 @@ INSERT INTO user_roles VALUES
 -- TABLE users
 INSERT INTO users (
   login,
+  email,
   description,
   password,
   password_expiry_date,
@@ -19,6 +20,7 @@ INSERT INTO users (
 ) VALUES
   (
     'developer',
+    '',
     'Developer description',
     '$argon2id$v=19$m=65536,t=3,p=4$1EqqJz5y5GTMVMdjJt+JIQ$jQVB+DGGlX1xRdfNlLqQYrAUOCLNMC0yD+IBBxn5kJY',
     '2022-12-31'::timestamp,
@@ -30,6 +32,7 @@ INSERT INTO users (
   ),
   (
     'cooperator1',
+    '',
     'Cooperator1 description',
     '$argon2id$v=19$m=65536,t=3,p=4$Yb2f7Ktj423EqqBzyUHRrA$Cg9VnCMDMUTQ0D4IFeiX1jZ3KRahu3zoBikGhqgeCJA',
     '2022-12-31'::timestamp,

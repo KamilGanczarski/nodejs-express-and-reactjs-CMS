@@ -1,3 +1,4 @@
+from datetime import datetime
 from pydantic import BaseModel
 
 
@@ -7,10 +8,10 @@ class User(BaseModel):
     email: str
     description: str
     password: str | None
-    passwordExpiryDate: str
+    password_expiry_date: datetime
     permission: int
-    date: str
-    expiryDate: str
+    date: datetime
+    expiry_date: datetime
     dir: str
     disabled: bool
     role_id: int

@@ -4,7 +4,7 @@ from sqlalchemy import text
 from app.types.user import User
 
 
-async def get_users(db: AsyncSession):
+async def get_users(db: AsyncSession) -> list[User]:
     try:
         result = await db.execute(text("SELECT * FROM users"))
         return result.mappings().all()
@@ -13,7 +13,7 @@ async def get_users(db: AsyncSession):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-async def get_user_to_login(db: AsyncSession, login: str):
+async def get_user_to_login(db: AsyncSession, login: str) -> User:
     try:
         query: str = f"SELECT * FROM users WHERE login = '{login}'"
         result = await db.execute(text(query))
@@ -28,7 +28,7 @@ async def get_user_to_login(db: AsyncSession, login: str):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-async def get_user(db: AsyncSession, login: str):
+async def get_user(db: AsyncSession, login: str) -> User:
     try:
         query: str = f"SELECT * FROM users WHERE login = '{login}'"
         result = await db.execute(text(query))

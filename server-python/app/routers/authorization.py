@@ -14,12 +14,12 @@ router = APIRouter(
 
 @router.post("/login")
 async def login_user_api(login_request: Login_request_body, request: Request, response: Response, db: AsyncSession = Depends(get_db)):
-    return await login_user(db, login_request, response)
+    return await login_user(login_request, response, db)
 
 
 @router.get("/check-session")
-async def check_user_session(request: Request):
-    return get_current_user(request)
+async def check_user_session(request: Request, db: AsyncSession = Depends(get_db)):
+    return await get_current_user(request, db)
 
 
 @router.post("/logout")

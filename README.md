@@ -21,16 +21,16 @@ Both
 $ docker compose up -d
 ```
 
-Import database for Node.js server
-```
-$ docker exec -i postgres psql -h localhost near-cms < server/db/migration/init_db.sql black
-$ docker exec -i postgres psql -h localhost near-cms < server/db/migration/insert_data.sql black
-```
-
 Import database for Python server
 ```
 $ docker exec -i postgres psql -h localhost near-cms < server-python/app/db/migration/init_db.sql black
 $ docker exec -i postgres psql -h localhost near-cms < server-python/app/db/migration/insert_data.sql black
+```
+
+Import database for Node.js server
+```
+$ docker exec -i postgres psql -h localhost near-cms < server/db/migration/init_db.sql black
+$ docker exec -i postgres psql -h localhost near-cms < server/db/migration/insert_data.sql black
 ```
 
 <h4>Install dependencies and run Python server</h4>

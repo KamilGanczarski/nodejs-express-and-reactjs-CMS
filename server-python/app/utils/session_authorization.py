@@ -9,7 +9,7 @@ import time
 from pwdlib import PasswordHash
 from app.config.settings import Settings, get_settings
 from app.types.login import Login_request_body
-from app.utils.users import get_user_to_login
+from app.utils.users import get_user, get_user_to_login
 
 
 settings: Annotated[Settings, Depends(get_settings)] = get_settings()
@@ -22,7 +22,7 @@ def verify_password(password, stored_hash):
     return password_hash.verify(password, stored_hash)
 
 
-async def login_user(db: AsyncSession, login_request: Login_request_body, response: Response):
+async def login_user(login_request: Login_request_body, response: Response, db: AsyncSession):
     # Authenticate user and create a session
     login = login_request.login
     password = login_request.password
@@ -62,7 +62,7 @@ async def login_user(db: AsyncSession, login_request: Login_request_body, respon
     return response
 
 
-def get_current_user(request: Request):
+def get_current_user_session(request: Request):
     # Extract the current user from the session cookie
     session_id = request.cookies.get("session_id")
     if not session_id:
@@ -74,6 +74,12 @@ def get_current_user(request: Request):
         raise HTTPException(status_code=401, detail="Session expired")
 
     return json.loads(session_data)
+
+
+async def get_current_user(request: Request, db: AsyncSession):
+    session_obj = get_current_user_session(request)
+
+    return await get_user(db, session_obj['login'])
 
 
 def logout_user(request: Request):

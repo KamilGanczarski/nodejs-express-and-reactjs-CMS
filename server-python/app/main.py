@@ -1,9 +1,8 @@
+from app.routers import authorization, users
+from app.config.settings import Settings, get_settings
 from fastapi import FastAPI, Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Annotated
-from .config import Settings, get_settings
-from .routers import authorization
-from .routers import users
 
 
 settings: Annotated[Settings, Depends(get_settings)] = get_settings()

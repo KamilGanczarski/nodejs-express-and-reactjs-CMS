@@ -4,7 +4,7 @@ import { PORT } from './config/config';
 
 // Env
 import dotenv from 'dotenv';
-dotenv.config();
+dotenv.config({ path: '../.env' });
 
 // Implement middleware
 import middlewareExpress from './middleware/express';

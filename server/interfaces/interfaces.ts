@@ -1,11 +1,20 @@
 import { Request } from 'express';
-import { TokenUserModel } from '../../client/src/interfaces/interfaces';
 import * as jwt from 'jsonwebtoken'
 
 declare module 'jsonwebtoken' {
     export interface UserJwtPayload extends jwt.JwtPayload {
         user: any
     }
+}
+
+export interface TokenUserModel {
+  userId: string,
+  login: string,
+  permission: number,
+  role: string,
+  passwordExpiryDate: string,
+  permissions?: string[]
+  changePassword?: boolean
 }
 
 export interface AuthorizeUserRequest extends Request {

@@ -14,7 +14,7 @@ const getJwtSecret = (): string => {
 }
 
 const getJwtLifetime = (): number => {
-  const lifetimeMs = Number(process.env.SESSION_TTL);
+  const lifetimeMs = Number(process.env.SESSION_TTL) * 100;
   if (!Number.isFinite(lifetimeMs) || lifetimeMs <= 0) {
     throw new Error('SESSION_TTL must be a positive number of milliseconds');
   }

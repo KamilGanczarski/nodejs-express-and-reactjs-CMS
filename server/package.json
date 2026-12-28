@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tsnd server/app.ts",
-    "server": "tsnd server/app.ts"
+    "dev": "tsnd app.ts",
+    "server": "tsnd app.ts"
   },
   "keywords": [],
   "author": "",

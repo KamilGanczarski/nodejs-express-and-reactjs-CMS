@@ -29,13 +29,14 @@ $ docker exec -i postgres psql -h localhost near-cms < server-python/app/db/migr
 
 Import database for Node.js server
 ```
-$ docker exec -i postgres psql -h localhost near-cms < server/db/migration/init_db.sql black
-$ docker exec -i postgres psql -h localhost near-cms < server/db/migration/insert_data.sql black
+$ docker exec -i postgres psql -h localhost near-cms < server-nodejs/db/migration/init_db.sql black
+$ docker exec -i postgres psql -h localhost near-cms < server-nodejs/db/migration/insert_data.sql black
 ```
 
 <h4>Install dependencies and run Python server</h4>
 
 ```
+cd server-python
 $ uv sync
 $ uv run bash scripts/prestart.sh
 $ uv run fastapi dev
@@ -44,6 +45,7 @@ $ uv run fastapi dev
 <h4>Install dependencies and run Node.js server</h4>
 
 ```
+cd server-nodejs
 npm install
 npm run dev
 ```

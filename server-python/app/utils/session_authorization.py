@@ -53,9 +53,9 @@ async def login_user(login_request: Login_request_body, response: Response, db: 
     response.set_cookie(
         key="session_id",
         value=session_id,
-        httponly=True,      # Not accessible via JavaScript
-        # secure=True,      # Only sent over HTTPS
-        samesite="lax",     # Helps mitigate CSRF; still validate CSRF tokens for state-changing requests
+        httponly=True,                            # Not accessible via JavaScript
+        secure=settings.node_env == 'production', # Only sent over HTTPS
+        samesite="lax",                           # Helps mitigate CSRF; still validate CSRF tokens for state-changing requests
         max_age=settings.session_ttl
     )
 
@@ -77,9 +77,8 @@ def get_current_user_session(request: Request):
 
 
 async def get_current_user(request: Request, db: AsyncSession):
-    session_obj = get_current_user_session(request)
-
-    return await get_user(db, session_obj['login'])
+    session = get_current_user_session(request)
+    return await get_user(db, session['login'])
 
 
 def logout_user(request: Request):

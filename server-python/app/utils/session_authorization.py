@@ -1,4 +1,5 @@
 from typing import Annotated
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi import Depends, Request, Response, HTTPException
 from fastapi.responses import JSONResponse
@@ -8,7 +9,7 @@ import json
 import time
 from pwdlib import PasswordHash
 from app.config.settings import Settings, get_settings
-from app.types.login import Login_request_body
+from app.types.login import Change_password_request_body, Login_request_body
 from app.utils.users import get_user, get_user_to_login
 
 
@@ -18,14 +19,18 @@ session_store = redis.Redis(host="localhost", port=6379, db=0, password=settings
 password_hash = PasswordHash.recommended()
 
 
-def verify_password(password, stored_hash):
+def verify_password(password: str, stored_hash: str) -> str:
     return password_hash.verify(password, stored_hash)
 
 
-async def login_user(login_request: Login_request_body, response: Response, db: AsyncSession):
+def hash_new_password(password: str) -> str:
+    return password_hash.hash(password)
+
+
+async def login_user(request_body: Login_request_body, response: Response, db: AsyncSession):
     # Authenticate user and create a session
-    login = login_request.login
-    password = login_request.password
+    login = request_body.login
+    password = request_body.password
 
     # Validate credentials
     user = await get_user_to_login(db, login)
@@ -79,6 +84,28 @@ def get_current_user_session(request: Request):
 async def get_current_user(request: Request, db: AsyncSession):
     session = get_current_user_session(request)
     return await get_user(db, session['login'])
+
+
+async def change_password(request_body: Change_password_request_body, request: Request, response: Response, db: AsyncSession):
+    session = get_current_user_session(request)
+    current_logged_user = await get_user(db, session['login'])
+    password_hash = hash_new_password(request_body.new_password)
+
+    try:
+        query: str = text("""UPDATE users SET password = :password_hash WHERE login = :login""")
+        data = {
+            'password_hash': password_hash,
+            'login': current_logged_user.login
+        }
+
+        await db.execute(query, data)
+        await db.commit()
+
+        response = JSONResponse({"message": "Password updated successfully"})
+        return response
+
+    except Exception as e:
+        raise HTTPException(status_code=400, detail="Password hasn't been updated")
 
 
 def logout_user(request: Request):
